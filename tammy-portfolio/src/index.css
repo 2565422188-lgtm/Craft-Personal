@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Global Reset & Base ===== */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== 纯黑文字 & 超细分割线 ===== */
+.divider-black {
+  height: 1px;
+  background-color: rgba(0,0,0,0.07);
+  width: 100%;
+}
+
+/* ===== Reusable component classes ===== */
+@layer components {
+  /* Section container — each full-screen or half-screen block */
+  .section-container {
+    @apply w-full max-w-content mx-auto px-6 md:px-12 lg:px-16;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-3xl md:text-4xl font-light tracking-wide text-primary mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-base text-muted font-light mb-10;
+  }
+
+  /* Soft card */
+  .card-soft {
+    @apply rounded-2xl p-6 md:p-8 transition-all duration-300;
+    background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 4%, #fefefe);
+  }
+
+  /* Accent underline */
+  .accent-line {
+    @apply w-12 h-0.5 rounded-full mb-6;
+    background-color: color-mix(in srgb, var(--mc-1, #7ba7c9) 55%, transparent);
+  }
+
+  /* Pill button */
+  .btn-outline {
+    @apply inline-block border rounded-full px-7 py-2.5
+           text-sm font-medium text-primary
+           hover:text-primary
+           transition-all duration-300;
+    border-color: rgba(0,0,0,0.15);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 8%, transparent);
+    border-color: var(--mc-1, #b8cce0);
+  }
+
+  .btn-solid {
+    @apply inline-block rounded-full px-7 py-2.5
+           text-sm font-medium text-white
+           transition-all duration-300;
+    background: linear-gradient(135deg, var(--mc-1, #b8cce0), var(--mc-2, #f2dca5));
+  }
+  .btn-solid:hover {
+    transform: scale(1.03);
+  }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+
+
+
+
+
+/* =============================================
+   马卡龙低饱和互补色系 — 各板块专属配对
+   大面积纯白基底 + 互补撞色点缀
+   ============================================= */
+
+/* --- 各板块专属 马卡龙互补色对 (mc-1 / mc-2) --- */
+#hero      { --mc-1: #f0b27a; --mc-2: #b8cce0; }  /* 暖橙 x 天青蓝 */
+#profile   { --mc-1: #b8cce0; --mc-2: #e8b8b8; }  /* 天青 x 柔粉 */
+#projects  { --mc-1: #a8cfbe; --mc-2: #e8b8b8; }  /* 薄荷 x 柔粉 */
+#work      { --mc-1: #e8b8b8; --mc-2: #a8cfbe; }  /* 柔粉 x 薄荷 */
+#skills    { --mc-1: #b8cce0; --mc-2: #f0b27a; }  /* 天青 x 暖橙 */
+#campus    { --mc-1: #f2dca5; --mc-2: #e8b8b8; }  /* 鹅黄 x 柔粉 */
+#hobbies   { --mc-1: #a8cfbe; --mc-2: #b8cce0; }  /* 薄荷 x 天青 */
+#message   { --mc-1: #b8cce0; --mc-2: #f2dca5; }  /* 天青 x 鹅黄 */
+#contact   { --mc-1: #f0b27a; --mc-2: #a8cfbe; }  /* 暖橙 x 薄荷 */
+
+/* --- 极细纯黑分割线 (section-dividers) --- */
+.section-divider {
+  height: 1px;
+  background-color: rgba(0,0,0,0.06);
+  width: 100%;
+}
+
+/* --- 马卡龙 CSS 变量工具类 --- */
+/* 文字色 */
+.mc-text         { color: var(--mc-1, #b8cce0); }
+.mc-text-2       { color: var(--mc-2, #f2dca5); }
+.mc-text-dim     { color: color-mix(in srgb, var(--mc-1, #b8cce0) 50%, #666); }
+
+/* 背景色 — 不透明 */
+.mc-bg           { background-color: var(--mc-1, #b8cce0); }
+.mc-bg-2         { background-color: var(--mc-2, #f2dca5); }
+
+/* 背景色 — 透明变体 */
+.mc-bg\/6        { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 6%, transparent); }
+.mc-bg\/8        { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 8%, transparent); }
+.mc-bg\/10       { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 10%, transparent); }
+.mc-bg\/15       { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 15%, transparent); }
+.mc-bg\/40       { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 40%, transparent); }
+.mc-bg\/50       { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 50%, transparent); }
+.mc-bg\/60       { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 60%, transparent); }
+
+/* 边框 */
+.mc-border       { border-color: var(--mc-1, #b8cce0); }
+.mc-border\/20   { border-color: color-mix(in srgb, var(--mc-1, #b8cce0) 20%, transparent); }
+.mc-border\/40   { border-color: color-mix(in srgb, var(--mc-1, #b8cce0) 40%, transparent); }
+.mc-border\/60   { border-color: color-mix(in srgb, var(--mc-1, #b8cce0) 60%, transparent); }
+
+/* 圆点 (bullet) */
+.mc-dot          { background-color: var(--mc-1, #b8cce0); }
+.mc-dot\/50      { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 50%, transparent); }
+.mc-dot\/60      { background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 60%, transparent); }
+
+/* 渐变文字高亮 */
+.mc-gradient-text {
+  background: linear-gradient(135deg, var(--mc-1, #b8cce0), var(--mc-2, #f2dca5));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 渐变按钮底色 */
+.mc-gradient-bg {
+  background: linear-gradient(135deg, var(--mc-1, #b8cce0), var(--mc-2, #f2dca5));
+  color: #1a1a1a;
+  transition: all 0.3s ease;
+}
+.mc-gradient-bg:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--mc-1, #b8cce0) 25%, transparent);
+}
+
+/* --- card-soft 马卡龙化 --- */
+.card-soft {
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card-soft:hover {
+  box-shadow: 0 10px 40px rgba(0,0,0,0.05), 0 0 0 1px var(--mc-1, #b8cce0);
+  transform: translateY(-2px);
+}
+
+/* --- 标题下装饰线 (accent-line) 使用板块专属色 --- */
+.accent-line {
+  background-color: color-mix(in srgb, var(--mc-1, #7ba7c9) 55%, transparent);
+}
+
+/* --- 表单聚焦边框 --- */
+input:focus, textarea:focus {
+  border-color: var(--mc-1, #b8cce0) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-1, #b8cce0) 15%, transparent) !important;
+}
+
+/* --- Group-hover macaron accent (用于卡片悬停触发) --- */
+.group:hover .mc-hover-text {
+  color: var(--mc-1, #b8cce0);
+}
+.group:hover .mc-hover-bg {
+  background-color: var(--mc-1, #b8cce0);
+}
+
+/* 独立元素 hover 变色 (适用于非 group 上下文) */
+.hover\:mc-text:hover { color: var(--mc-1, #b8cce0); }
+.hover\:mc-border:hover { border-color: var(--mc-1, #b8cce0); }
+
+/* ===== Selection ===== */
+::selection {
+  background-color: color-mix(in srgb, var(--mc-1, #b8cce0) 40%, transparent);
+  color: #1a1a1a;
+}
